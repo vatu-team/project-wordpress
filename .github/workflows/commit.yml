@@ -28,7 +28,7 @@ jobs:
       max-parallel: 1
       matrix:
         php-version:
-          - '8.4'
+          - '8.5'
 
     steps:
 
@@ -46,14 +46,14 @@ jobs:
         env:
           COMPOSER_TOKEN: ${{ secrets.github-token }}
 
-      - name: 'Validate Composer file.'
-        run: |
-          composer validate --ansi
-
       - name: 'Logs debug information.'
         run: |
           php --version
           composer --version
+
+      - name: 'Validate Composer file.'
+        run: |
+          composer validate --ansi
 
       - name: 'Run security test.'
         run: |
@@ -104,7 +104,7 @@ jobs:
       max-parallel: 1
       matrix:
         php-version:
-          - '8.4'
+          - '8.5'
 
     steps:
 
@@ -121,6 +121,11 @@ jobs:
           php-version: "${{ matrix.php-version }}"
         env:
           COMPOSER_TOKEN: ${{ secrets.github-token }}
+
+      - name: 'Logs debug information.'
+        run: |
+          php --version
+          composer --version
 
       - name: 'Validate Composer file.'
         run: |
@@ -144,10 +149,8 @@ jobs:
         run: |
           composer install --working-dir=tools --no-interaction --prefer-dist
 
-      - name: 'Logs debug information.'
+      - name: 'Logs tool versions.'
         run: |
-          php --version
-          composer --version
           php ./tools/vendor/bin/parallel-lint --version
           php ./tools/vendor/bin/phpcs --version
 
@@ -204,7 +207,7 @@ jobs:
       max-parallel: 1
       matrix:
         php-version:
-          - '8.4'
+          - '8.5'
 
     steps:
 
@@ -222,6 +225,11 @@ jobs:
         env:
           COMPOSER_TOKEN: ${{ secrets.github-token }}
 
+      - name: 'Logs debug information.'
+        run: |
+          php --version
+          composer --version
+
       - name: 'Validate Composer file.'
         run: |
           composer validate --working-dir=tools --ansi
@@ -233,7 +241,7 @@ jobs:
           COMPOSER_KEY: ${{ secrets.COMPOSER_VATU_KEY }}
         if: ${{ env.COMPOSER_KEY != '' }}
         run: |
-          composer config http-basic.satispress.vatu.dev "${COMPOSER_KEY}" "${COMPOSER_KEY}"
+          composer config http-basic.satispress.vatu.dev "${COMPOSER_USERNAME}" "${COMPOSER_KEY}"
 
       - name: 'Get Composer Cache Directory.'
         id: 'composer-cache'
@@ -249,6 +257,10 @@ jobs:
             composer-${{ matrix.php-version }}-
             composer-
 
+      - name: 'Logs tool versions'
+        run: |
+          php ./tools/vendor/bin/phpstan --version
+
       - name: "Build site."
         run: |
           composer install --no-interaction --prefer-dist --no-scripts --no-dev
@@ -256,12 +268,6 @@ jobs:
       - name: 'Install dependencies.'
         run: |
           composer install --working-dir=tools --no-interaction --prefer-dist
-
-      - name: 'Logs debug information.'
-        run: |
-          php --version
-          composer --version
-          php ./tools/vendor/bin/phpstan --version
 
       - name: 'Run PHP Analysis tests.'
         run: |
@@ -278,7 +284,7 @@ jobs:
       fail-fast: false
       matrix:
         php-version:
-          - '8.4'
+          - '8.5'
 
     steps:
 
@@ -307,7 +313,7 @@ jobs:
           COMPOSER_KEY: ${{ secrets.COMPOSER_VATU_KEY }}
         if: ${{ env.COMPOSER_KEY != '' }}
         run: |
-          composer config http-basic.satispress.vatu.dev "${COMPOSER_KEY}" "${COMPOSER_KEY}"
+          composer config http-basic.satispress.vatu.dev "${COMPOSER_USERNAME}" "${COMPOSER_KEY}"
 
       - name: 'Get Composer Cache Directory.'
         id: 'composer-cache'
@@ -343,7 +349,7 @@ jobs:
       max-parallel: 1
       matrix:
         php-version:
-          - '8.4'
+          - '8.5'
 
     steps:
 
@@ -361,13 +367,18 @@ jobs:
         env:
           COMPOSER_TOKEN: ${{ secrets.github-token }}
 
+      - name: 'Logs debug information.'
+        run: |
+          php --version
+          composer --version
+
       - name: "Add Composer config."
         env:
           COMPOSER_USERNAME: ${{ secrets.COMPOSER_VATU_USERNAME }}
           COMPOSER_KEY: ${{ secrets.COMPOSER_VATU_KEY }}
         if: ${{ env.COMPOSER_KEY != '' }}
         run: |
-          composer config http-basic.satispress.vatu.dev "${COMPOSER_KEY}" "${COMPOSER_KEY}"
+          composer config http-basic.satispress.vatu.dev "${COMPOSER_USERNAME}" "${COMPOSER_KEY}"
 
       - name: 'Validate Composer file.'
         run: |
@@ -392,10 +403,8 @@ jobs:
         run: |
           composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      - name: 'Logs debug information.'
+      - name: 'Logs tool version'
         run: |
-          php --version
-          composer --version
           php ./tools/vendor/bin/phpunit --version
 
       - name: 'Run PHP Unit tests.'

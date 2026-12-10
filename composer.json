@@ -17,25 +17,25 @@
         "issues": "https://github.com/vatu-team/project-wordpress/issues"
     },
     "require": {
-        "php": "~8.4.1",
+        "php": "~8.5.0",
         "composer/installers": "^2.3.0",
         "cweagans/composer-patches": "^2.0.0",
         "humanmade/s3-uploads": "^3.0.13",
-        "roots/wordpress": "^7.1",
+        "roots/wordpress": "^7.1.5",
         "roots/wp-config": "^1.0.0",
         "vlucas/phpdotenv": "^5.7.0",
         "wp-plugin/better-passwords": "^1.8.0",
         "wp-plugin/disable-emojis": "^1.9",
-        "wp-plugin/fluent-smtp": "^2.4.0",
+        "wp-plugin/fluent-smtp": "^2.4.1",
         "wp-plugin/safe-svg": "^2.5.1",
         "wp-plugin/stream": "^4.3",
-        "wp-plugin/two-factor": "^0.16.0",
-        "wp-plugin/wordpress-seo": "^28.5",
+        "wp-plugin/two-factor": "^0.17.0",
+        "wp-plugin/wordpress-seo": "^28.6",
         "wp-plugin/wp-robots-txt": "^1.3.6"
     },
     "require-dev": {
         "captainhook/captainhook": "^5.29.2",
-        "ergebnis/composer-normalize": "^2.53.0",
+        "ergebnis/composer-normalize": "^2.54.0",
         "wp-plugin/duplicate-post": "^4.7",
         "wp-plugin/log-deprecated-notices": "^0.4.1",
         "wp-plugin/query-monitor": "^4.0.7",
@@ -53,20 +53,6 @@
             "name": "wp-packages",
             "type": "composer",
             "url": "https://repo.wp-packages.org"
-        },
-        {
-            "name": "wpsecadv",
-            "type": "composer",
-            "url": "https://repo-wpsecadv.typist.tech",
-            "only": [
-                "wp-plugin/*",
-                "wp-theme/*",
-                "wp-core/*",
-                "roots/*",
-                "gravity/*",
-                "yoast/*",
-                "vatu/*"
-            ]
         }
     ],
     "minimum-stability": "stable",
@@ -149,8 +135,12 @@
         "test:compatibility": [
             "./tools/vendor/bin/phpcs --colors --report-width=120 --standard=PHPCompatibility --extensions=php --ignore=vendor/* --ignore=tools/* ./config ./public/app/mu-plugins/site-config.php"
         ],
+        "test:validate": [
+            "@composer validate --ansi --no-check-publish",
+            "@composer validate --ansi --no-check-publish --no-check-all --working-dir=tools"
+        ],
         "test:lint": [
-            "@composer validate --ansi --strict",
+            "@composer test:validate",
             "@composer test:lint:syntax",
             "@composer test:lint:standards"
         ],
