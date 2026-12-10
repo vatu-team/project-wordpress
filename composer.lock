@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "648c651fa85577333c26576a9994dc9d",
+    "content-hash": "ec865d4f25126234929ef1b86318bb60",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -58,8 +58,7 @@
                 "issues": "https://github.com/awslabs/aws-crt-php/issues",
                 "source": "https://github.com/awslabs/aws-crt-php/tree/v1.2.7"
             },
-            "time": "2024-10-18T22:15:13+00:00",
-            "published-time": "2024-10-23T18:30:53+00:00"
+            "time": "2024-10-18T22:15:13+00:00"
         },
         {
             "name": "aws/aws-sdk-php",
@@ -156,8 +155,7 @@
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.413.2"
             },
-            "time": "2026-12-10T19:04:36+00:00",
-            "published-time": "2026-12-10T19:12:10+00:00"
+            "time": "2026-12-10T19:04:36+00:00"
         },
         {
             "name": "composer/installers",
@@ -303,8 +301,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-06-24T20:46:46+00:00",
-            "published-time": "2024-06-24T21:01:36+00:00"
+            "time": "2024-06-24T20:46:46+00:00"
         },
         {
             "name": "cweagans/composer-configurable-plugin",
@@ -489,8 +486,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-24T09:06:52+00:00",
-            "published-time": "2026-08-24T09:07:57+00:00"
+            "time": "2026-08-24T09:06:52+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
@@ -617,8 +613,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T17:25:11+00:00",
-            "published-time": "2026-12-10T17:26:21+00:00"
+            "time": "2026-12-10T17:25:11+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -702,8 +697,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T03:48:02+00:00",
-            "published-time": "2026-11-21T03:48:27+00:00"
+            "time": "2026-11-21T03:48:02+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
@@ -824,8 +818,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T00:13:29+00:00",
-            "published-time": "2026-12-06T00:14:35+00:00"
+            "time": "2026-12-06T00:13:29+00:00"
         },
         {
             "name": "humanmade/s3-uploads",
@@ -878,8 +871,7 @@
                 "issues": "https://github.com/humanmade/s3-uploads/issues",
                 "source": "https://github.com/humanmade/s3-uploads"
             },
-            "time": "2026-11-11T15:50:13+00:00",
-            "published-time": "2026-11-11T18:28:28+00:00"
+            "time": "2026-11-11T15:50:13+00:00"
         },
         {
             "name": "mtdowling/jmespath.php",
@@ -940,8 +932,7 @@
                 "issues": "https://github.com/jmespath/jmespath.php/issues",
                 "source": "https://github.com/jmespath/jmespath.php/tree/2.11.0"
             },
-            "time": "2026-11-29T17:35:02+00:00",
-            "published-time": "2026-11-29T17:35:27+00:00"
+            "time": "2026-11-29T17:35:02+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -1016,8 +1007,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-24T00:54:40+00:00",
-            "published-time": "2026-08-24T01:09:05+00:00"
+            "time": "2026-08-24T00:54:40+00:00"
         },
         {
             "name": "psr/http-client",
@@ -1069,8 +1059,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-client"
             },
-            "time": "2023-09-23T14:17:50+00:00",
-            "published-time": "2023-09-23T14:18:12+00:00"
+            "time": "2023-09-23T14:17:50+00:00"
         },
         {
             "name": "psr/http-factory",
@@ -1125,8 +1114,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T12:06:14+00:00",
-            "published-time": "2024-05-10T07:32:19+00:00"
+            "time": "2024-04-15T12:06:14+00:00"
         },
         {
             "name": "psr/http-message",
@@ -1179,8 +1167,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
-            "time": "2023-04-04T09:54:51+00:00",
-            "published-time": "2023-04-04T09:55:35+00:00"
+            "time": "2023-04-04T09:54:51+00:00"
         },
         {
             "name": "roots/wordpress",
@@ -1223,8 +1210,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-03-22T13:26:54+00:00",
-            "published-time": "2026-12-08T15:33:11+00:00"
+            "time": "2026-03-22T13:26:54+00:00"
         },
         {
             "name": "roots/wordpress-core-installer",
@@ -1291,8 +1277,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-03-22T03:17:23+00:00",
-            "published-time": "2026-03-22T03:22:05+00:00"
+            "time": "2026-03-22T03:17:23+00:00"
         },
         {
             "name": "roots/wordpress-no-content",
@@ -1363,8 +1348,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-08T15:32:29+00:00",
-            "published-time": "2026-12-08T15:32:36+00:00"
+            "time": "2026-12-08T15:32:29+00:00"
         },
         {
             "name": "roots/wp-config",
@@ -1481,8 +1465,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/filesystem",
@@ -1553,8 +1536,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-29T17:33:35+00:00",
-            "published-time": "2026-12-10T12:18:39+00:00"
+            "time": "2026-11-29T17:33:35+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -1637,8 +1619,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00",
-            "published-time": "2026-04-26T14:44:50+00:00"
+            "time": "2026-04-10T16:19:22+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -1723,8 +1704,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T15:40:28+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php80",
@@ -1808,8 +1788,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:35+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "symfony/polyfill-php82",
@@ -1889,8 +1868,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:32+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
@@ -1974,8 +1952,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T00:53:11+00:00",
-            "published-time": "2026-11-23T00:53:39+00:00"
+            "time": "2026-11-23T00:53:11+00:00"
         },
         {
             "name": "wp-plugin/better-passwords",
@@ -2308,8 +2285,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-12T19:51:56+00:00",
-            "published-time": "2026-11-12T19:52:59+00:00"
+            "time": "2026-11-12T19:51:56+00:00"
         },
         {
             "name": "captainhook/secrets",
@@ -2365,8 +2341,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-04-08T07:10:48+00:00",
-            "published-time": "2025-04-08T07:14:58+00:00"
+            "time": "2025-04-08T07:10:48+00:00"
         },
         {
             "name": "ergebnis/composer-normalize",
@@ -2451,8 +2426,7 @@
                 "security": "https://github.com/ergebnis/composer-normalize/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/composer-normalize"
             },
-            "time": "2026-11-24T15:42:52+00:00",
-            "published-time": "2026-11-24T15:42:59+00:00"
+            "time": "2026-11-24T15:42:52+00:00"
         },
         {
             "name": "ergebnis/differ",
@@ -2528,8 +2502,7 @@
                 "security": "https://github.com/ergebnis/differ/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/differ"
             },
-            "time": "2026-11-24T15:44:30+00:00",
-            "published-time": "2026-11-24T15:44:38+00:00"
+            "time": "2026-11-24T15:44:30+00:00"
         },
         {
             "name": "ergebnis/json",
@@ -2602,8 +2575,7 @@
                 "security": "https://github.com/ergebnis/json/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/json"
             },
-            "time": "2026-11-24T15:46:25+00:00",
-            "published-time": "2026-11-24T15:46:33+00:00"
+            "time": "2026-11-24T15:46:25+00:00"
         },
         {
             "name": "ergebnis/json-normalizer",
@@ -2685,8 +2657,7 @@
                 "security": "https://github.com/ergebnis/json-normalizer/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/json-normalizer"
             },
-            "time": "2026-11-24T15:46:49+00:00",
-            "published-time": "2026-11-24T15:46:57+00:00"
+            "time": "2026-11-24T15:46:49+00:00"
         },
         {
             "name": "ergebnis/json-pointer",
@@ -2760,8 +2731,7 @@
                 "security": "https://github.com/ergebnis/json-pointer/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/json-pointer"
             },
-            "time": "2026-11-24T15:47:16+00:00",
-            "published-time": "2026-11-24T15:47:23+00:00"
+            "time": "2026-11-24T15:47:16+00:00"
         },
         {
             "name": "ergebnis/json-printer",
@@ -2836,8 +2806,7 @@
                 "security": "https://github.com/ergebnis/json-printer/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/json-printer"
             },
-            "time": "2026-11-24T15:47:46+00:00",
-            "published-time": "2026-11-24T15:47:53+00:00"
+            "time": "2026-11-24T15:47:46+00:00"
         },
         {
             "name": "ergebnis/json-schema-validator",
@@ -2914,8 +2883,7 @@
                 "security": "https://github.com/ergebnis/json-schema-validator/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/json-schema-validator"
             },
-            "time": "2026-11-24T15:48:10+00:00",
-            "published-time": "2026-11-24T15:48:18+00:00"
+            "time": "2026-11-24T15:48:10+00:00"
         },
         {
             "name": "justinrainbow/json-schema",
@@ -2989,8 +2957,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T15:41:07+00:00",
-            "published-time": "2026-11-27T15:41:12+00:00"
+            "time": "2026-11-27T15:41:07+00:00"
         },
         {
             "name": "marc-mabe/php-enum",
@@ -3063,8 +3030,7 @@
                 "issues": "https://github.com/marc-mabe/php-enum/issues",
                 "source": "https://github.com/marc-mabe/php-enum/tree/v4.7.2"
             },
-            "time": "2025-09-14T11:18:39+00:00",
-            "published-time": "2025-09-14T11:32:17+00:00"
+            "time": "2025-09-14T11:18:39+00:00"
         },
         {
             "name": "psr/container",
@@ -3117,8 +3083,7 @@
                 "issues": "https://github.com/php-fig/container/issues",
                 "source": "https://github.com/php-fig/container/tree/2.0.2"
             },
-            "time": "2021-11-05T16:47:00+00:00",
-            "published-time": "2021-11-05T16:53:27+00:00"
+            "time": "2021-11-05T16:47:00+00:00"
         },
         {
             "name": "sebastianfeldmann/camino",
@@ -3174,8 +3139,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-01-03T13:15:10+00:00",
-            "published-time": "2022-01-03T13:17:52+00:00"
+            "time": "2022-01-03T13:15:10+00:00"
         },
         {
             "name": "sebastianfeldmann/cli",
@@ -3233,8 +3197,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-11-26T10:19:01+00:00",
-            "published-time": "2024-11-26T11:04:56+00:00"
+            "time": "2024-11-26T10:19:01+00:00"
         },
         {
             "name": "sebastianfeldmann/git",
@@ -3296,8 +3259,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-01-26T20:59:18+00:00",
-            "published-time": "2026-01-26T21:02:03+00:00"
+            "time": "2026-01-26T20:59:18+00:00"
         },
         {
             "name": "symfony/console",
@@ -3397,8 +3359,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T11:05:09+00:00",
-            "published-time": "2026-12-10T12:18:16+00:00"
+            "time": "2026-12-10T11:05:09+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -3480,8 +3441,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:26+00:00",
-            "published-time": "2026-12-05T15:40:28+00:00"
+            "time": "2026-12-05T12:29:26+00:00"
         },
         {
             "name": "symfony/polyfill-intl-normalizer",
@@ -3566,8 +3526,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-23T22:02:09+00:00",
-            "published-time": "2026-09-30T10:23:47+00:00"
+            "time": "2026-09-23T22:02:09+00:00"
         },
         {
             "name": "symfony/polyfill-php85",
@@ -3647,8 +3606,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-30T15:20:09+00:00",
-            "published-time": "2026-11-15T14:20:22+00:00"
+            "time": "2026-10-30T15:20:09+00:00"
         },
         {
             "name": "symfony/process",
@@ -3720,8 +3678,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-08T09:44:47+00:00",
-            "published-time": "2026-12-10T12:19:20+00:00"
+            "time": "2026-12-08T09:44:47+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -3808,8 +3765,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00",
-            "published-time": "2026-11-04T11:25:33+00:00"
+            "time": "2026-10-20T17:38:25+00:00"
         },
         {
             "name": "symfony/string",
@@ -3899,8 +3855,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-09T11:01:32+00:00",
-            "published-time": "2026-12-10T12:19:27+00:00"
+            "time": "2026-12-09T11:01:32+00:00"
         },
         {
             "name": "wp-plugin/duplicate-post",
@@ -4183,15 +4138,15 @@
         },
         {
             "name": "wp-plugin/wp-crontrol",
-            "version": "1.21.2",
+            "version": "2.0.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/wp-crontrol/",
-                "reference": "tags/1.21.2"
+                "reference": "tags/2.0.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wp-crontrol.1.21.2.zip"
+                "url": "https://downloads.wordpress.org/plugin/wp-crontrol.2.0.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -4200,7 +4155,7 @@
             "notification-url": "https://wp-packages.org/downloads",
             "authors": [
                 {
-                    "name": "John Blackbourn"
+                    "name": "Syed Balkhi"
                 }
             ],
             "description": "Take control of the cron events on your WordPress website or WooCommerce store with WP Crontrol.",
@@ -4210,7 +4165,7 @@
                 "issues": "https://wordpress.org/support/plugin/wp-crontrol",
                 "source": "https://plugins.svn.wordpress.org/wp-crontrol"
             },
-            "time": "2026-08-29T23:15:55+00:00"
+            "time": "2026-11-30T15:53:16+00:00"
         },
         {
             "name": "wp-theme/twentytwentyfive",
@@ -4248,5 +4203,5 @@
         "php": "~8.5.0"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
