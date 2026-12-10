@@ -21,7 +21,7 @@
         "composer/installers": "^2.3.0",
         "cweagans/composer-patches": "^2.0.0",
         "humanmade/s3-uploads": "^3.0.14",
-        "roots/wordpress": "^7.1.5",
+        "roots/wordpress": "^7.2.0",
         "roots/wp-config": "^1.0.0",
         "vlucas/phpdotenv": "^5.8.1",
         "wp-plugin/better-passwords": "^1.8.0",
