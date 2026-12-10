@@ -257,10 +257,6 @@ jobs:
             composer-${{ matrix.php-version }}-
             composer-
 
-      - name: 'Logs tool versions'
-        run: |
-          php ./tools/vendor/bin/phpstan --version
-
       - name: "Build site."
         run: |
           composer install --no-interaction --prefer-dist --no-scripts --no-dev
@@ -268,6 +264,10 @@ jobs:
       - name: 'Install dependencies.'
         run: |
           composer install --working-dir=tools --no-interaction --prefer-dist
+
+      - name: 'Logs tool versions'
+        run: |
+          php ./tools/vendor/bin/phpstan --version
 
       - name: 'Run PHP Analysis tests.'
         run: |

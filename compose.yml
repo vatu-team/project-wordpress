@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json
+
+name: project_wordpress
+
+services:
+
+# ============================================================================ #
+# Proxy                                                                        #
+# ============================================================================ #
+
+  nginx:
+    container_name: "nginx"
+    build:
+      dockerfile: ./.docker/nginx/Dockerfile
+      context: .
+      args:
+        NGINX_VERSION: ${NGINX_VERSION:-1.31}
+    depends_on:
+      app:
+        condition: service_started
+      mariadb:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - "./:/var/www/:delegated"
+      - "./.docker/nginx/conf.d/:/etc/nginx/conf.d/:cached"
+
+# ============================================================================ #
+# Applications                                                                 #
+# ============================================================================ #
+
+  app:
+    container_name: "app"
+    build:
+      dockerfile: ./.docker/php/app/Dockerfile
+      context: .
+      args:
+        APP_USER_NAME: ${APP_USER_NAME:-app}
+        APP_GROUP_NAME: ${APP_GROUP_NAME:-app}
+        APP_CODE_PATH: ${PROJECT_DIR:-/var/www}
+        PHP_VERSION: ${PHP_VERSION:-8.5}
+    expose:
+      - 9000
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "${PROJECT_BASE_URL:-localhost}:172.18.0.1"
+    working_dir: ${PROJECT_DIR:-/var/www}
+    volumes:
+      - ./:/var/www/:delegated
+    environment:
+      WP_CLI_ALLOW_ROOT: 1
+      SESSION_DRIVER: redis
+      CACHE_DRIVER: redis
+      XDEBUG_CONFIG: "idekey=${XDEBUG_IDEKEY:-DOCKER} start_with_request=trigger client_host=${XDEBUG_CLIENT_HOST:-host.docker.internal}"
+      XDEBUG_MODE: "${XDEBUG_MODE:-off}"
+
+  php-cli:
+    container_name: "php-cli"
+    build:
+      dockerfile: ./.docker/php/cli/Dockerfile
+      context: .
+      args:
+        USER_ID: ${USER_ID:-10000}
+        GROUP_ID: ${GROUP_ID:-10001}
+        USER_NAME: cli
+        GROUP_NAME: cli
+        CODE_PATH: ${PROJECT_DIR:-/var/www}
+        PHP_VERSION: ${PHP_VERSION:-8.5}
+    user: ${USER_ID:-10000}:${GROUP_ID:-10001}
+    environment:
+      WP_CLI_ALLOW_ROOT: 1
+      SESSION_DRIVER: redis
+      CACHE_DRIVER: redis
+      XDEBUG_CONFIG: "idekey=${XDEBUG_IDEKEY:-DOCKER} start_with_request=trigger client_host=${XDEBUG_CLIENT_HOST:-host.docker.internal}"
+      XDEBUG_MODE: "${XDEBUG_MODE:-off}"
+    working_dir: "${PROJECT_DIR:-/var/www}"
+    volumes:
+      - "./:/var/www/:delegated"
+      - "./.composer:/.composer:cached"
+      - "./.wp-cli:/.wp-cli:cached"
+    profiles:
+      - dev
+
+# ============================================================================ #
+# Database                                                                     #
+# ============================================================================ #
+
+  mariadb:
+    container_name: "mariadb"
+    build:
+      dockerfile: ./.docker/mariadb/Dockerfile
+      context: .
+      args:
+        MARIADB_VERSION: ${MARIADB_VERSION:-11.4}
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:-root}
+      - MARIADB_AUTO_UPGRADE=1
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - ./.docker/mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./.docker/databases/mariadb:/var/lib/mysql:delegated
+      - ./shared/logs/mysql/:/var/log/mysql/:delegated
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    container_name: "redis"
+    build:
+      dockerfile: ./.docker/redis/Dockerfile
+      context: .
+      args:
+        REDIS_VERSION: ${REDIS_VERSION:-7.0}
+    restart: unless-stopped
+    ports:
+      - ${REDIS_PORT:-6379}:6379
+    command: redis-server
+    volumes:
+      - ./.docker/databases/redis:/data:delegated
+      - ./shared/logs/redis/:/usr/local/var/db/redis/:delegated
+
+# ============================================================================ #
+# Development                                                                  #
+# ============================================================================ #
+
+  node-cli:
+    container_name: "node-cli"
+    build:
+      dockerfile: ./.docker/node/Dockerfile
+      context: .
+      args:
+        USER_ID: ${USER_ID:-10000}
+        GROUP_ID: ${GROUP_ID:-10001}
+        NODE_VERSION: ${NODE_VERSION:-24}
+    environment:
+      SHELL: "/bin/bash"
+    working_dir: ${PROJECT_DIR:-/var/www}
+    volumes:
+      - "./:/var/www/:delegated"
+      - "./.npm:/root/.npm:delegated"
+    profiles:
+      - dev
+
+  mail:
+    container_name: "mail"
+    build:
+      dockerfile: ./.docker/mailpit/Dockerfile
+      context: .
+      args:
+        MAILPIT_VERSION: ${MAILPIT_VERSION:-v1.30}
+    restart: unless-stopped
+    volumes:
+      - ./.docker/databases/mailpit:/data
+    ports:
+      - ${MAIL_UI_PORT:-8025}:8025
+    environment:
+      MP_MAX_MESSAGES: 5000
+      MP_DATABASE: /data/mailpit.db
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1

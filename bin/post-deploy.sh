@@ -11,3 +11,4 @@ wp transient delete --expired
 
 # Cache purge
 wp cache flush
+wp runcloud-hub purgeall
