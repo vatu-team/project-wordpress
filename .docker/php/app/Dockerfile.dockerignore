@@ -1,0 +1,25 @@
+# Scoped build context for the `app` service.
+#
+# BuildKit automatically loads this file (named "<dockerfile>.dockerignore")
+# ONLY for the build that uses ./.docker/php/app/Dockerfile, so it does not
+# affect nginx/mysql/redis/node/mail. Patterns are evaluated relative to the
+# build context root (the compose `context: .`).
+#
+# This image only COPYs a couple of small config files, so we exclude the whole
+# repo and re-include just those paths. Keeping the context tiny means unrelated
+# edits (vendor/, public/, node_modules/, logs, the MySQL data dir, etc.) never
+# invalidate the build cache or get uploaded to the daemon.
+
+# Exclude everything by default.
+*
+
+# Re-include only what the Dockerfile COPYs. A file cannot be un-ignored while a
+# parent directory is still ignored, so we walk down each level explicitly.
+!.docker
+.docker/*
+!.docker/mailpit
+.docker/mailpit/*
+!.docker/mailpit/msmtprc
+!.docker/php
+.docker/php/*
+!.docker/php/conf.d

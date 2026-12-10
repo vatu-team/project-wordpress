@@ -5,19 +5,6 @@ name: project_wordpress
 services:
 
 # ============================================================================ #
-# Networks                                                                     #
-# ============================================================================ #
-
-# networks:
-
-# ============================================================================ #
-# Volumes                                                                      #
-# ============================================================================ #
-
-# volumes:
-#   app: {}
-
-# ============================================================================ #
 # Proxy                                                                        #
 # ============================================================================ #
 
@@ -26,13 +13,15 @@ services:
     build:
       dockerfile: ./.docker/nginx/Dockerfile
       context: .
+      args:
+        NGINX_VERSION: ${NGINX_VERSION:-1.31}
     depends_on:
       app:
         condition: service_started
+      mariadb:
+        condition: service_healthy
     ports:
       - "${APP_PORT:-8080}:80"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
       - "./:/var/www/:delegated"
       - "./.docker/nginx/conf.d/:/etc/nginx/conf.d/:cached"
@@ -51,54 +40,48 @@ services:
         APP_GROUP_NAME: ${APP_GROUP_NAME:-app}
         APP_CODE_PATH: ${PROJECT_DIR:-/var/www}
         PHP_VERSION: ${PHP_VERSION:-8.5}
-    depends_on:
-      mariadb:
-        condition: service_healthy
     expose:
       - 9000
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"
+      - "${PROJECT_BASE_URL:-localhost}:172.18.0.1"
     working_dir: ${PROJECT_DIR:-/var/www}
     volumes:
       - ./:/var/www/:delegated
     environment:
       WP_CLI_ALLOW_ROOT: 1
-      SESSION_DRIVER: ${APP_SESSION_DRIVER:-redis}
-      CACHE_DRIVER: ${APP_CACHE_DRIVER:-redis}
+      SESSION_DRIVER: redis
+      CACHE_DRIVER: redis
       XDEBUG_CONFIG: "idekey=${XDEBUG_IDEKEY:-DOCKER} start_with_request=trigger client_host=${XDEBUG_CLIENT_HOST:-host.docker.internal}"
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"
 
-  # php-cli:
-  #   container_name: "php-cli"
-  #   build:
-  #     dockerfile: ./.docker/php/cli/Dockerfile
-  #     context: .
-  #     args:
-  #       USER_ID: ${USER_ID:-10000}
-  #       GROUP_ID: ${GROUP_ID:-10001}
-  #       USER_NAME: cli
-  #       GROUP_NAME: cli
-  #       CODE_PATH: ${PROJECT_DIR:-/var/www}
-  #       PHP_VERSION: ${PHP_VERSION:-8.5}
-  #   user: ${USER_ID:-10000}:${GROUP_ID:-10001}
-  #   environment:
-  #     WP_CLI_ALLOW_ROOT: 1
-  #     SESSION_DRIVER: redis
-  #     CACHE_DRIVER: redis
-  #     XDEBUG_CONFIG: "idekey=${PHP_XDEBUG_IDEKEY:-DOCKER} start_with_request=yes client_host=${PHP_XDEBUG_CLIENT_HOST:-host.docker.internal}"
-  #     XDEBUG_MODE: "coverage,debug,develop"
-  #   working_dir: "${PROJECT_DIR:-/var/www}"
-  #   volumes:
-  #     - "./:/var/www/:delegated"
-  #     - "./.composer:/.composer:cached"
-  #     - "./.npm:/.npm:cached"
-  #     - "./.wp-cli:/.wp-cli:cached"
-  #   networks:
-  #     - public
-  #     - private
-  #   profiles:
-  #     - dev
+  php-cli:
+    container_name: "php-cli"
+    build:
+      dockerfile: ./.docker/php/cli/Dockerfile
+      context: .
+      args:
+        USER_ID: ${USER_ID:-10000}
+        GROUP_ID: ${GROUP_ID:-10001}
+        USER_NAME: cli
+        GROUP_NAME: cli
+        CODE_PATH: ${PROJECT_DIR:-/var/www}
+        PHP_VERSION: ${PHP_VERSION:-8.5}
+    user: ${USER_ID:-10000}:${GROUP_ID:-10001}
+    environment:
+      WP_CLI_ALLOW_ROOT: 1
+      SESSION_DRIVER: redis
+      CACHE_DRIVER: redis
+      XDEBUG_CONFIG: "idekey=${XDEBUG_IDEKEY:-DOCKER} start_with_request=trigger client_host=${XDEBUG_CLIENT_HOST:-host.docker.internal}"
+      XDEBUG_MODE: "${XDEBUG_MODE:-off}"
+    working_dir: "${PROJECT_DIR:-/var/www}"
+    volumes:
+      - "./:/var/www/:delegated"
+      - "./.composer:/.composer:cached"
+      - "./.wp-cli:/.wp-cli:cached"
+    profiles:
+      - dev
 
 # ============================================================================ #
 # Database                                                                     #
@@ -109,6 +92,8 @@ services:
     build:
       dockerfile: ./.docker/mariadb/Dockerfile
       context: .
+      args:
+        MARIADB_VERSION: ${MARIADB_VERSION:-11.4}
     restart: unless-stopped
     environment:
       - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:-root}
@@ -131,6 +116,8 @@ services:
     build:
       dockerfile: ./.docker/redis/Dockerfile
       context: .
+      args:
+        REDIS_VERSION: ${REDIS_VERSION:-7.0}
     restart: unless-stopped
     ports:
       - ${REDIS_PORT:-6379}:6379
@@ -151,24 +138,23 @@ services:
       args:
         USER_ID: ${USER_ID:-10000}
         GROUP_ID: ${GROUP_ID:-10001}
-        NODE_VERSION: ${PROJECT_NODE_VERSION:-24}
+        NODE_VERSION: ${NODE_VERSION:-24}
     environment:
       SHELL: "/bin/bash"
     working_dir: ${PROJECT_DIR:-/var/www}
     volumes:
       - "./:/var/www/:delegated"
+      - "./.npm:/root/.npm:delegated"
     profiles:
       - dev
-
-# ============================================================================ #
-# Mail                                                                         #
-# ============================================================================ #
 
   mail:
     container_name: "mail"
     build:
       dockerfile: ./.docker/mailpit/Dockerfile
       context: .
+      args:
+        MAILPIT_VERSION: ${MAILPIT_VERSION:-v1.30}
     restart: unless-stopped
     volumes:
       - ./.docker/databases/mailpit:/data
