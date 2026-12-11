@@ -55,7 +55,7 @@ jobs:
     steps:
 
       - name: 'Generate GitHub token from GitHub App (Bot)'
-        uses: 'actions/create-github-app-token@v3.2.0'
+        uses: 'actions/create-github-app-token@v3.4.0'
         id: app-token
         with:
           client-id: "${{ secrets.VATU_BOT_ID }}"
