@@ -76,7 +76,7 @@ jobs:
           echo "ls_remote=$( git ls-remote --heads origin refs/heads/${{ env.branch_name }}--built | wc -l )" >> $GITHUB_ENV
 
       - name: "Sets up PHP with Composer."
-        uses: "shivammathur/setup-php@2.37.2"
+        uses: "shivammathur/setup-php@2.40.0"
         with:
           php-version: '8.4'
           coverage: "none"
