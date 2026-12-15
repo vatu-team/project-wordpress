@@ -114,9 +114,13 @@ Config::define( key: 'AUTOMATIC_UPDATER_DISABLED', value: true );
 Config::define( key: 'DISABLE_WP_CRON', value: getenv( name: 'DISABLE_WP_CRON' ) ?: false );
 // Disable the plugin and theme file editor in the admin.
 Config::define( key: 'DISALLOW_FILE_EDIT', value: getenv( name: 'DISALLOW_FILE_EDIT' ) ?: true );
+
 // Disable plugin and theme updates and installation from the admin.
-Config::define( key: 'DISALLOW_FILE_MODS', value: getenv( name: 'DISALLOW_FILE_MODS' ) ?: true );
-// Limit the number of post revisions that WordPress stores (true (default WP): store every revision).
+Config::define(
+	key: 'DISALLOW_FILE_MODS',
+	value: getenv( name: 'DISALLOW_FILE_MODS' ) !== false ? (bool) getenv( name: 'DISALLOW_FILE_MODS' ) : true
+);
+
 Config::define( key: 'WP_POST_REVISIONS', value: getenv( 'WP_POST_REVISIONS' ) ?: true );
 Config::define( key: 'WP_DEFAULT_THEME', value: getenv( 'WP_DEFAULT_THEME' ) ?: null );
 
