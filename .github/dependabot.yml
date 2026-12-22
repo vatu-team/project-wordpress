@@ -28,6 +28,21 @@ updates:
     commit-message:
       prefix: "Upgraded"
       prefix-development: "Upgraded"
+    allow:
+      - dependency-name: "all"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+      - dependency-name: "roots/wordpress"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+      - dependency-name: "wpackagist-plugin/wordpress-seo"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   # Project Workflows
 
@@ -45,6 +60,11 @@ updates:
     commit-message:
       prefix: "Upgraded"
       prefix-development: "Upgraded"
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   # Project Tools.
 
@@ -64,6 +84,11 @@ updates:
     commit-message:
       prefix: "Upgraded"
       prefix-development: "Upgraded"
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   # NPM.
   - package-ecosystem: "npm"
@@ -82,3 +107,8 @@ updates:
     commit-message:
       prefix: "Upgraded"
       prefix-development: "Upgraded"
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
