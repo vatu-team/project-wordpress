@@ -734,16 +734,16 @@
         },
         {
             "name": "php-parallel-lint/php-console-color",
-            "version": "v1.0.1",
+            "version": "v1.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-parallel-lint/PHP-Console-Color.git",
-                "reference": "7adfefd530aa2d7570ba87100a99e2483a543b88"
+                "reference": "5527822f83c1f913a9bbf2278a1dcf6a07929eee"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-parallel-lint/PHP-Console-Color/zipball/7adfefd530aa2d7570ba87100a99e2483a543b88",
-                "reference": "7adfefd530aa2d7570ba87100a99e2483a543b88",
+                "url": "https://api.github.com/repos/php-parallel-lint/PHP-Console-Color/zipball/5527822f83c1f913a9bbf2278a1dcf6a07929eee",
+                "reference": "5527822f83c1f913a9bbf2278a1dcf6a07929eee",
                 "shasum": ""
             },
             "require": {
@@ -753,10 +753,10 @@
                 "jakub-onderka/php-console-color": "*"
             },
             "require-dev": {
-                "php-parallel-lint/php-code-style": "^2.0",
-                "php-parallel-lint/php-parallel-lint": "^1.0",
+                "php-parallel-lint/php-code-style": "^2.1.0",
+                "php-parallel-lint/php-parallel-lint": "^1.4.0",
                 "php-parallel-lint/php-var-dump-check": "0.*",
-                "phpunit/phpunit": "^4.8.36 || ^5.7.21 || ^6.0 || ^7.0 || ^8.0 || ^9.0"
+                "phpunit/phpunit": "^4.8.36 || ^5.7.21 || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.1"
             },
             "type": "library",
             "autoload": {
@@ -772,27 +772,31 @@
                 {
                     "name": "Jakub Onderka",
                     "email": "jakub.onderka@gmail.com"
+                },
+                {
+                    "name": "Contributors",
+                    "homepage": "https://github.com/php-parallel-lint/PHP-Console-Color/graphs/contributors"
                 }
             ],
-            "description": "Simple library for creating colored console ouput.",
+            "description": "Simple library for creating colored console output.",
             "support": {
                 "issues": "https://github.com/php-parallel-lint/PHP-Console-Color/issues",
-                "source": "https://github.com/php-parallel-lint/PHP-Console-Color/tree/v1.0.1"
+                "source": "https://github.com/php-parallel-lint/PHP-Console-Color/tree/v1.0.2"
             },
-            "time": "2021-12-25T06:49:29+00:00"
+            "time": "2026-12-28T05:33:26+00:00"
         },
         {
             "name": "php-parallel-lint/php-console-highlighter",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-parallel-lint/PHP-Console-Highlighter.git",
-                "reference": "5b4803384d3303cf8e84141039ef56c8a123138d"
+                "reference": "bb36fea0975586f27817ce8d4765f5a605ea2c8f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-parallel-lint/PHP-Console-Highlighter/zipball/5b4803384d3303cf8e84141039ef56c8a123138d",
-                "reference": "5b4803384d3303cf8e84141039ef56c8a123138d",
+                "url": "https://api.github.com/repos/php-parallel-lint/PHP-Console-Highlighter/zipball/bb36fea0975586f27817ce8d4765f5a605ea2c8f",
+                "reference": "bb36fea0975586f27817ce8d4765f5a605ea2c8f",
                 "shasum": ""
             },
             "require": {
@@ -804,10 +808,10 @@
                 "jakub-onderka/php-console-highlighter": "*"
             },
             "require-dev": {
-                "php-parallel-lint/php-code-style": "^2.0",
-                "php-parallel-lint/php-parallel-lint": "^1.0",
+                "php-parallel-lint/php-code-style": "^2.1.0",
+                "php-parallel-lint/php-parallel-lint": "^1.4.0",
                 "php-parallel-lint/php-var-dump-check": "0.*",
-                "phpunit/phpunit": "^4.8.36 || ^5.7.21 || ^6.0 || ^7.0 || ^8.0 || ^9.0"
+                "phpunit/phpunit": "^4.8.36 || ^5.7.21 || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.1"
             },
             "type": "library",
             "autoload": {
@@ -824,14 +828,18 @@
                     "name": "Jakub Onderka",
                     "email": "acci@acci.cz",
                     "homepage": "http://www.acci.cz/"
+                },
+                {
+                    "name": "Contributors",
+                    "homepage": "https://github.com/php-parallel-lint/PHP-Console-Highlighter/graphs/contributors"
                 }
             ],
             "description": "Highlight PHP code in terminal",
             "support": {
                 "issues": "https://github.com/php-parallel-lint/PHP-Console-Highlighter/issues",
-                "source": "https://github.com/php-parallel-lint/PHP-Console-Highlighter/tree/v1.0.0"
+                "source": "https://github.com/php-parallel-lint/PHP-Console-Highlighter/tree/v1.0.1"
             },
-            "time": "2022-02-18T08:23:19+00:00"
+            "time": "2026-12-28T05:54:31+00:00"
         },
         {
             "name": "php-parallel-lint/php-parallel-lint",
